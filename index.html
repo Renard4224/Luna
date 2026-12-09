@@ -1,329 +1,123 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Muse - Liquid Glass</title>
-    <style>
-        @import url('https://googleapis.com');
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Muse - Liquid Glass</title>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+body {
+  min-height: 100vh; background: #090d16; color: #fff;
+  display: flex; justify-content: center; align-items: center;
+  overflow: hidden; position: relative; padding: 15px;
+}
+.orb { position: absolute; border-radius: 50%; filter: blur(75px); z-index: 0; animation: move 10s infinite alternate ease-in-out; }
+.o1 { width: 320px; height: 320px; background: #7000ff; top: -40px; left: -40px; }
+.o2 { width: 280px; height: 280px; background: #00d2ff; bottom: -40px; right: -40px; animation-delay: -4s; }
+.o3 { width: 220px; height: 220px; background: #ff007a; top: 45%; left: 50%; animation-duration: 14s; }
+@keyframes move { 0% { transform: translate(0,0) scale(1); } 100% { transform: translate(35px,-35px) scale(1.15); } }
 
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-            font-family: 'Plus Jakarta Sans', sans-serif;
-        }
+.glass {
+  position: relative; z-index: 1; width: 100%; max-width: 500px;
+  background: rgba(255, 255, 255, 0.07);
+  backdrop-filter: blur(25px) saturate(180%); -webkit-backdrop-filter: blur(25px) saturate(180%);
+  border-radius: 30px; border: 1px solid rgba(255, 255, 255, 0.2);
+  box-shadow: 0 25px 50px rgba(0,0,0,0.6), inset 0 1px 1px rgba(255,255,255,0.4);
+  padding: 22px; display: flex; flex-direction: column; gap: 16px;
+}
+.top { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.muse {
+  width: 74px; height: 74px;
+  background: linear-gradient(135deg, rgba(255,255,255,0.45), rgba(255,255,255,0.08));
+  border: 1.5px solid rgba(255,255,255,0.6);
+  box-shadow: 0 10px 25px rgba(0,210,255,0.4), inset 0 4px 10px rgba(255,255,255,0.7);
+  border-radius: 48% 52% 45% 55% / 55% 48% 52% 45%;
+  display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 6px;
+  animation: morph 5s infinite ease-in-out, float 3s infinite ease-in-out;
+  transition: transform 0.3s;
+}
+@keyframes morph { 0%,100% { border-radius: 48% 52% 45% 55% / 55% 48% 52% 45%; } 50% { border-radius: 55% 45% 52% 48% / 45% 55% 48% 52%; } }
+@keyframes float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+.muse.think { transform: scale(1.12) rotate(6deg); box-shadow: 0 0 30px #7000ff; }
+.eyes { display: flex; gap: 14px; }
+.eye { width: 10px; height: 14px; background: #fff; border-radius: 50%; animation: blink 4s infinite; }
+@keyframes blink { 0%,94%,100% { transform: scaleY(1); } 97% { transform: scaleY(0.1); } }
+.mouth { width: 12px; height: 6px; border-bottom: 2px solid #fff; border-radius: 0 0 10px 10px; }
+.muse.think .mouth { width: 8px; height: 8px; border: 2px solid #fff; border-radius: 50%; }
+.badge { font-size: 0.78rem; padding: 4px 12px; border-radius: 20px; background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.15); }
 
-        body {
-            min-height: 100vh;
-            background: #090d16;
-            color: #ffffff;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            overflow: hidden;
-            position: relative;
-            padding: 15px;
-        }
+#chat { height: 300px; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; padding-right: 4px; }
+.msg { padding: 12px 16px; border-radius: 18px; max-width: 85%; line-height: 1.4; font-size: 0.94rem; }
+.ia { background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.2); align-self: flex-start; border-bottom-left-radius: 4px; }
+.me { background: linear-gradient(135deg, rgba(0,210,255,0.5), rgba(112,0,255,0.6)); border: 1px solid rgba(255,255,255,0.35); align-self: flex-end; border-bottom-right-radius: 4px; }
 
-        .orb {
-            position: absolute;
-            border-radius: 50%;
-            filter: blur(80px);
-            z-index: 0;
-            animation: moveOrb 12s infinite alternate ease-in-out;
-        }
-        .orb-1 {
-            width: 350px;
-            height: 350px;
-            background: radial-gradient(circle, #7000ff, #00d2ff);
-            top: -50px;
-            left: -50px;
-        }
-        .orb-2 {
-            width: 300px;
-            height: 300px;
-            background: radial-gradient(circle, #ff007a, #7000ff);
-            bottom: -50px;
-            right: -50px;
-            animation-delay: -5s;
-        }
-        .orb-3 {
-            width: 200px;
-            height: 200px;
-            background: radial-gradient(circle, #00f2fe, #4facfe);
-            top: 40%;
-            left: 55%;
-            animation-duration: 18s;
-        }
+.chips { display: flex; gap: 8px; flex-wrap: wrap; }
+.chip { background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.2); color: #fff; padding: 6px 12px; border-radius: 15px; font-size: 0.8rem; cursor: pointer; }
+.chip:hover { background: rgba(255,255,255,0.2); }
 
-        @keyframes moveOrb {
-            0% { transform: translate(0, 0) scale(1); }
-            100% { transform: translate(40px, -40px) scale(1.15); }
-        }
-
-        .glass-app {
-            position: relative;
-            z-index: 1;
-            width: 100%;
-            max-width: 550px;
-            background: rgba(255, 255, 255, 0.06);
-            backdrop-filter: blur(28px) saturate(180%);
-            -webkit-backdrop-filter: blur(28px) saturate(180%);
-            border-radius: 32px;
-            border: 1px solid rgba(255, 255, 255, 0.18);
-            box-shadow: 
-                0 25px 50px -12px rgba(0, 0, 0, 0.6),
-                inset 0 1px 1px rgba(255, 255, 255, 0.4),
-                inset 0 -1px 2px rgba(255, 255, 255, 0.1);
-            padding: 25px;
-            display: flex;
-            flex-direction: column;
-            gap: 20px;
-        }
-
-        .header-muse {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            text-align: center;
-        }
-
-        .bonhomme-wrapper {
-            position: relative;
-            width: 90px;
-            height: 90px;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            margin-bottom: 10px;
-        }
-
-        .bonhomme {
-            width: 78px;
-            height: 78px;
-            background: linear-gradient(135deg, rgba(255,255,255,0.45), rgba(255,255,255,0.08));
-            backdrop-filter: blur(12px);
-            border: 1.5px solid rgba(255, 255, 255, 0.6);
-            box-shadow: 
-                0 10px 25px rgba(0, 210, 255, 0.35),
-                inset 0 4px 10px rgba(255, 255, 255, 0.7);
-            border-radius: 48% 52% 45% 55% / 55% 48% 52% 45%;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            animation: morph 6s ease-in-out infinite, float 3s ease-in-out infinite;
-            transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
-        }
-
-        @keyframes morph {
-            0%, 100% { border-radius: 48% 52% 45% 55% / 55% 48% 52% 45%; }
-            50% { border-radius: 55% 45% 52% 48% / 45% 55% 48% 52%; }
-        }
-
-        @keyframes float {
-            0%, 100% { transform: translateY(0px); }
-            50% { transform: translateY(-6px); }
-        }
-
-        .bonhomme.thinking {
-            transform: scale(1.1) rotate(6deg);
-            box-shadow: 0 0 30px rgba(112, 0, 255, 0.7), inset 0 4px 12px rgba(255,255,255,0.9);
-        }
-
-        .bonhomme.happy {
-            animation: bounce 0.5s ease;
-        }
-
-        @keyframes bounce {
-            0%, 100% { transform: scale(1); }
-            40% { transform: scale(1.18, 0.88); }
-            70% { transform: scale(0.92, 1.1); }
-        }
-
-        .visage {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 6px;
-        }
-
-        .yeux {
-            display: flex;
-            gap: 16px;
-        }
-
-        .oeil {
-            width: 11px;
-            height: 15px;
-            background: #ffffff;
-            border-radius: 50%;
-            box-shadow: 0 0 8px rgba(255,255,255,0.8);
-            animation: blink 4.5s infinite;
-        }
-
-        @keyframes blink {
-            0%, 94%, 100% { transform: scaleY(1); }
-            97% { transform: scaleY(0.1); }
-        }
-
-        .bouche {
-            width: 14px;
-            height: 7px;
-            border-bottom: 2.5px solid #ffffff;
-            border-radius: 0 0 12px 12px;
-            transition: all 0.2s ease;
-        }
-
-        .bonhomme.thinking .bouche {
-            width: 8px;
-            height: 8px;
-            border: 2px solid #ffffff;
-            border-radius: 50%;
-        }
-
-        .statut-badge {
-            font-size: 0.78rem;
-            padding: 4px 12px;
-            border-radius: 20px;
-            background: rgba(255, 255, 255, 0.1);
-            border: 1px solid rgba(255, 255, 255, 0.15);
-            color: rgba(255, 255, 255, 0.85);
-            letter-spacing: 0.3px;
-        }
-
-        #chat-box {
-            height: 320px;
-            overflow-y: auto;
-            display: flex;
-            flex-direction: column;
-            gap: 12px;
-            padding-right: 6px;
-            scrollbar-width: thin;
-            scrollbar-color: rgba(255,255,255,0.2) transparent;
-        }
-
-        #chat-box::-webkit-scrollbar { width: 5px; }
-        #chat-box::-webkit-scrollbar-thumb {
-            background: rgba(255, 255, 255, 0.25);
-            border-radius: 10px;
-        }
-
-        .message {
-            padding: 13px 17px;
-            border-radius: 20px;
-            max-width: 84%;
-            line-height: 1.45;
-            font-size: 0.95rem;
-            animation: popIn 0.35s cubic-bezier(0.22, 1, 0.36, 1);
-        }
-
-        @keyframes popIn {
-            from { opacity: 0; transform: translateY(12px) scale(0.96); }
-            to { opacity: 1; transform: translateY(0) scale(1); }
-        }
-
-        .ia {
-            background: rgba(255, 255, 255, 0.12);
-            border: 1px solid rgba(255, 255, 255, 0.2);
-            box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.3);
-            align-self: flex-start;
-            border-bottom-left-radius: 6px;
-        }
-
-        .user {
-            background: linear-gradient(135deg, rgba(0, 210, 255, 0.45), rgba(112, 0, 255, 0.55));
-            border: 1px solid rgba(255, 255, 255, 0.35);
-            box-shadow: 0 8px 20px rgba(112, 0, 255, 0.25), inset 0 1px 1px rgba(255,255,255,0.5);
-            align-self: flex-end;
-            border-bottom-right-radius: 6px;
-        }
-
-        .chips {
-            display: flex;
-            gap: 8px;
-            flex-wrap: wrap;
-        }
-
-        .chip {
-            background: rgba(255, 255, 255, 0.08);
-            border: 1px solid rgba(255, 255, 255, 0.18);
-            color: #fff;
-            padding: 6px 12px;
-            border-radius: 16px;
-            font-size: 0.8rem;
-            cursor: pointer;
-            transition: all 0.2s;
-        }
-
-        .chip:hover {
-            background: rgba(255, 255, 255, 0.2);
-            transform: translateY(-2px);
-        }
-
-        .input-zone {
-            display: flex;
-            gap: 10px;
-            background: rgba(255, 255, 255, 0.08);
-            border: 1px solid rgba(255, 255, 255, 0.22);
-            border-radius: 22px;
-            padding: 6px;
-            box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.2);
-        }
-
-        input {
-            flex: 1;
-            background: transparent;
-            border: none;
-            color: white;
-            padding: 10px 14px;
-            font-size: 0.95rem;
-            outline: none;
-        }
-
-        input::placeholder {
-            color: rgba(255, 255, 255, 0.5);
-        }
-
-        button.send-btn {
-            background: linear-gradient(135deg, #00d2ff, #7000ff);
-            border: 1px solid rgba(255, 255, 255, 0.4);
-            color: white;
-            font-weight: 600;
-            padding: 10px 20px;
-            border-radius: 16px;
-            cursor: pointer;
-            box-shadow: 0 4px 15px rgba(0, 210, 255, 0.35);
-            transition: transform 0.2s, box-shadow 0.2s;
-        }
-
-        button.send-btn:hover {
-            transform: scale(1.04);
-            box-shadow: 0 6px 20px rgba(0, 210, 255, 0.55);
-        }
-    </style>
+.bar { display: flex; gap: 8px; background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.25); border-radius: 20px; padding: 5px; }
+input { flex: 1; background: transparent; border: none; color: #fff; padding: 10px; outline: none; font-size: 0.95rem; }
+input::placeholder { color: rgba(255,255,255,0.5); }
+button { background: linear-gradient(135deg, #00d2ff, #7000ff); border: none; color: #fff; font-weight: bold; padding: 10px 18px; border-radius: 15px; cursor: pointer; }
+</style>
 </head>
 <body>
+<div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div>
+<div class="glass">
+  <div class="top">
+    <div class="muse" id="av">
+      <div class="eyes"><div class="eye"></div><div class="eye"></div></div>
+      <div class="mouth"></div>
+    </div>
+    <div class="badge" id="st">✨ Muse est prête à créer</div>
+  </div>
+  <div id="chat">
+    <div class="msg ia">Salut ! Je suis ta Muse. Qu'est-ce qu'on invente ensemble aujourd'hui ?</div>
+  </div>
+  <div class="chips" id="sug">
+    <span class="chip" onclick="go('Une histoire')">📖 Une histoire</span>
+    <span class="chip" onclick="go('Un jeu vidéo')">🎮 Un jeu vidéo</span>
+    <span class="chip" onclick="go('Un personnage')">🧙 Un personnage</span>
+  </div>
+  <div class="bar">
+    <input type="text" id="inp" placeholder="Écris ton idée..." onkeypress="if(event.key==='Enter')send()">
+    <button onclick="send()">Envoyer</button>
+  </div>
+</div>
 
-    <div class="orb orb-1"></div>
-    <div class="orb orb-2"></div>
-    <div class="orb orb-3"></div>
-
-    <div class="glass-app">
-        <div class="header-muse">
-            <div class="bonhomme-wrapper">
-                <div class="bonhomme" id="avatar">
-                    <div class="visage">
-                        <div class="yeux">
-                            <div class="oeil"></div>
-                            <div class="oeil"></div>
-                        </div>
-                        <div class="bouche"></div>
-                    </div>
-                </div>
-            </div>
-            <div class="statut-badge" id="statut">✨ Muse est prête à explorer tes idées</div>
-        </div>
-
-        <div id="chat-box">
+<script>
+let step = 0, theme = "gen", notes = [];
+const db = {
+  histoire: ["Génial ! Où se passe cette histoire ? Décris l'ambiance.", "Qui est le héros et quel est son plus gros défaut ?", "Quel événement inattendu va tout bouleverser ?", "Quel objet ou pouvoir secret va l'aider ?", "Qui est le grand méchant ou l'obstacle final ?"],
+  jeu: ["Top ! Quel est le but principal du joueur ?", "Quel style visuel imagines-tu ? (Pixel art, 3D, néon...)", "Quelle est l'action la plus fun du jeu ?", "Quels ennemis ou pièges va-t-on croiser ?", "Comment le joueur gagne-t-il des récompenses ?"],
+  perso: ["Super ! Comment s'appelle-t-il et à quoi ressemble-t-il ?", "Quel est son talent caché ?", "De quoi a-t-il le plus peur ?", "Quel objet ne quitte-t-il jamais ?", "Quelle est sa phrase fétiche ?"],
+  gen: ["Super départ ! Qu'est-ce qui rend cette idée unique ?", "Si tu ajoutais un élément complètement fou, ce serait quoi ?", "Quelle émotion veux-tu provoquer ?", "Quel titre lui donnerais-tu ?", "Par quelle étape veux-tu commencer ?"]
+};
+function go(t) { document.getElementById('inp').value = t; send(); }
+function send() {
+  const inp = document.getElementById('inp'), txt = inp.value.trim();
+  if (!txt) return;
+  document.getElementById('sug').style.display = 'none';
+  add(txt, 'me'); notes.push(txt); inp.value = '';
+  if (step === 0) {
+    const l = txt.toLowerCase();
+    if (l.includes('histoire')) theme = 'histoire';
+    else if (l.includes('jeu')) theme = 'jeu';
+    else if (l.includes('personnage')) theme = 'perso';
+  }
+  const av = document.getElementById('av'), st = document.getElementById('st');
+  av.classList.add('think'); st.innerText = "💭 Muse réfléchit...";
+  setTimeout(() => {
+    av.classList.remove('think'); st.innerText = "✨ À toi de jouer !";
+    const q = db[theme];
+    if (step < q.length) { add(q[step], 'ia'); step++; }
+    else { add("Super base avec : " + notes.join(", ") + " ! On recommence une idée ?", 'ia'); step = 0; notes = []; }
+  }, 700);
+}
+function add(t, c) {
+  const box = document.getElementById('chat'), d = document.createElement('div');
+  d.className = 'msg ' + c; d.innerText = t; box.appendChild(d); box.scrollTop = box.scrollHeight;
+}
+</script>
+</body>
+</html>
