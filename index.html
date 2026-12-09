@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+<DOCTYPE html>
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
@@ -92,7 +92,7 @@ const db = {
   jeu: ["Top ! Quel est le but principal du joueur ?", "Quel style visuel imagines-tu ? (Pixel art, 3D, néon...)", "Quelle est l'action la plus fun du jeu ?", "Quels ennemis ou pièges va-t-on croiser ?", "Comment le joueur gagne-t-il des récompenses ?"],
   perso: ["Super ! Comment s'appelle-t-il et à quoi ressemble-t-il ?", "Quel est son talent caché ?", "De quoi a-t-il le plus peur ?", "Quel objet ne quitte-t-il jamais ?", "Quelle est sa phrase fétiche ?"],
   gen: ["Super départ ! Qu'est-ce qui rend cette idée unique ?", "Si tu ajoutais un élément complètement fou, ce serait quoi ?", "Quelle émotion veux-tu provoquer ?", "Quel titre lui donnerais-tu ?", "Par quelle étape veux-tu commencer ?"]
-};
+};html
 function go(t) { document.getElementById('inp').value = t; send(); }
 function send() {
   const inp = document.getElementById('inp'), txt = inp.value.trim();
@@ -119,5 +119,4 @@ function add(t, c) {
   d.className = 'msg ' + c; d.innerText = t; box.appendChild(d); box.scrollTop = box.scrollHeight;
 }
 </script>
-</body>
-</html>
+</body
